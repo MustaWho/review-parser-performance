@@ -1,0 +1,94 @@
+[
+  {
+    "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+    "spanID": "69b95532767db415",
+    "operationName": "http post /parse",
+    "references": [],
+    "startTime": 1798365847955842,
+    "duration": 1272
+  },
+  {
+    "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+    "spanID": "72281db5c3ac0cdf",
+    "operationName": "parser.page",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+        "spanID": "69b95532767db415"
+      }
+    ],
+    "startTime": 1798365847956867,
+    "duration": 10650
+  },
+  {
+    "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+    "spanID": "efe9161af5ec6ec3",
+    "operationName": "parser.fetch",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+        "spanID": "72281db5c3ac0cdf"
+      }
+    ],
+    "startTime": 1798365847957007,
+    "duration": 6673
+  },
+  {
+    "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+    "spanID": "493f2570e49ef4e6",
+    "operationName": "http get",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+        "spanID": "efe9161af5ec6ec3"
+      }
+    ],
+    "startTime": 1798365847957148,
+    "duration": 5970
+  },
+  {
+    "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+    "spanID": "648d99774419608b",
+    "operationName": "http get /demo/product/{id}",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+        "spanID": "493f2570e49ef4e6"
+      }
+    ],
+    "startTime": 1798365847958841,
+    "duration": 1040
+  },
+  {
+    "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+    "spanID": "b84fa97aa5ae9d03",
+    "operationName": "parser.decode",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+        "spanID": "72281db5c3ac0cdf"
+      }
+    ],
+    "startTime": 1798365847963698,
+    "duration": 1762
+  },
+  {
+    "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+    "spanID": "d334cbde2c255726",
+    "operationName": "parser.save",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "0acdd72d20ffb2a900b0163b4c154751",
+        "spanID": "72281db5c3ac0cdf"
+      }
+    ],
+    "startTime": 1798365847965477,
+    "duration": 1460
+  }
+]

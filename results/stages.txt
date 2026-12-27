@@ -1,0 +1,6 @@
+2026-12-27T13:09:05.796+03:00  INFO 32880 --- [review-parser] [review-worker-1] [2a76cab5cb589349b609289b1e1a51fb-6edbd046a4e3b576] ru.study.reviews.service.Stages          : stage=fetch us=140626
+2026-12-27T13:09:05.841+03:00  INFO 32880 --- [review-parser] [review-worker-2] [2a76cab5cb589349b609289b1e1a51fb-c8ba53b32424d408] ru.study.reviews.service.Stages          : stage=fetch us=186115
+2026-12-27T13:09:05.843+03:00  INFO 32880 --- [review-parser] [review-worker-2] [2a76cab5cb589349b609289b1e1a51fb-620410830cde5b5f] ru.study.reviews.service.Stages          : stage=page us=187086
+2026-12-27T13:09:05.954+03:00  INFO 32880 --- [review-parser] [review-worker-1] [2a76cab5cb589349b609289b1e1a51fb-f829ac8222cd852f] ru.study.reviews.service.Stages          : stage=decode us=155108
+2026-12-27T13:09:06.004+03:00  INFO 32880 --- [review-parser] [review-worker-1] [2a76cab5cb589349b609289b1e1a51fb-fefe7ff45c7b2c36] ru.study.reviews.service.Stages          : stage=save us=47760
+2026-12-27T13:09:06.005+03:00  INFO 32880 --- [review-parser] [review-worker-1] [2a76cab5cb589349b609289b1e1a51fb-354f5533836e9c05] ru.study.reviews.service.Stages          : stage=page us=350093

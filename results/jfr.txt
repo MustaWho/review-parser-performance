@@ -1,0 +1,18 @@
+before 5499
+ReviewRepository.findAll 3548
+AnswerService.find 3875
+ReviewRepository.page 0
+org.h2. 2945
+java.util.stream. 345
+com.fasterxml.jackson. 43
+[('java.util.Comparator.lambda$comparing$77a9974f$1', 1130), ('java.util.HashMap.getNode', 564), ('java.lang.String.<init>', 498), ('org.h2.value.ValueLob.copyToResult', 391), ('org.h2.command.query.Select$LazyResultQueryFlat.fetchNextRow', 309)]
+['jvmUser = 20,36%', 'jvmUser = 46,97%']
+after 5261
+ReviewRepository.findAll 0
+AnswerService.find 3392
+ReviewRepository.page 3417
+org.h2. 3367
+java.util.stream. 11
+com.fasterxml.jackson. 667
+[('org.h2.mvstore.Cursor.hasNext', 1180), ('org.h2.mvstore.tx.TransactionMap.adjustSize', 1177), ('org.h2.mvstore.MVMap.getChildPageCount', 374), ('org.h2.mvstore.Page$NonLeaf.getChildPage', 218), ('com.fasterxml.jackson.core.json.UTF8JsonGenerator.writeRaw', 163)]
+['jvmUser = 0,00%', 'jvmUser = 8,48%']

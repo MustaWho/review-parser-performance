@@ -1,0 +1,16 @@
+bytes instances class
+10566352 129722 byte[]
+2656128 110672 java.lang.String
+1638016 51188 java.util.concurrent.ConcurrentHashMap$Node
+1469424 16698 java.lang.reflect.Method
+1439480 19594 java.lang.Object[]
+973968 30229 org.h2.value.Value[]
+940648 9416 int[]
+848440 21211 java.util.LinkedHashMap$Entry
+800240 20006 org.h2.result.Sparse
+747904 600 java.util.concurrent.ConcurrentHashMap$Node[]
+744664 402 char[]
+712080 8917 java.util.HashMap$Node[]
+599296 9364 java.util.LinkedHashMap
+444320 13885 java.util.HashMap$Node
+444176 27761 java.lang.Object

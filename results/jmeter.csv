@@ -1,0 +1,5 @@
+variant,endpoint,n,errors,rps,mean_ms,median_ms,p95_ms,p99_ms,max_ms,latency_ms
+before,answer,10478,0,420.36,18.6,16,34,46,152,18.455
+before,parse,447,0,17.93,4.188,3,12,19,45,3.984
+after,answer,230820,0,9263.56,0.821,1,2,3,157,0.75
+after,parse,455,0,18.26,1.813,1,4,8,16,1.69

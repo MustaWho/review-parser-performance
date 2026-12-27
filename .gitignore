@@ -1,0 +1,10 @@
+.tools/
+target/
+data/
+*.log
+*.hprof
+*.jfr
+.idea/
+*.iml
+*.zip
+

@@ -1,0 +1,22 @@
+name: reviewperf
+services:
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports: ["127.0.0.1:19090:9090"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["./monitor/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+  grafana:
+    image: grafana/grafana:11.6.1
+    ports: ["127.0.0.1:13000:3000"]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_RENDERING_SERVER_URL: http://renderer:8081/render
+      GF_RENDERING_CALLBACK_URL: http://grafana:3000/
+    volumes: ["./monitor/provisioning:/etc/grafana/provisioning:ro","./monitor/dashboard:/dashboards:ro"]
+  jaeger:
+    image: jaegertracing/all-in-one:1.67.0
+    ports: ["127.0.0.1:16686:16686","127.0.0.1:4318:4318"]
+
+  renderer:
+    image: grafana/grafana-image-renderer:3.12.6

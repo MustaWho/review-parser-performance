@@ -1,0 +1,145 @@
+{
+  "title": "Парсер отзывов",
+  "uid": "reviews",
+  "schemaVersion": 40,
+  "refresh": "5s",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "title": "Пропускная способность /answer, запросов/с",
+      "id": 1,
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "interval": "1s", "range": true, "refId": "A",
+          "legendFormat": "{{variant}}",
+          "expr": "sum by(variant)(rate(http_server_requests_seconds_count{uri=\"/answer\"}[5s]))"
+        }
+      ]
+    },
+    {
+      "title": "Среднее время /answer, мс",
+      "id": 2,
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "interval": "1s", "range": true, "refId": "A",
+          "legendFormat": "{{variant}}",
+          "expr": "1000*sum by(variant)(rate(http_server_requests_seconds_sum{uri=\"/answer\"}[5s]))/sum by(variant)(rate(http_server_requests_seconds_count{uri=\"/answer\"}[5s]))"
+        }
+      ]
+    },
+    {
+      "title": "Обработка страницы, мс",
+      "id": 3,
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "interval": "1s", "range": true, "refId": "A",
+          "legendFormat": "{{variant}}",
+          "expr": "1000*sum by(variant)(rate(parser_page_seconds_sum[5s]))/sum by(variant)(rate(parser_page_seconds_count[5s]))"
+        }
+      ]
+    },
+    {
+      "title": "Паузы GC, мс/с",
+      "id": 4,
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "interval": "1s", "range": true, "refId": "A",
+          "legendFormat": "{{variant}}",
+          "expr": "1000*sum by(variant)(rate(jvm_gc_pause_seconds_sum[5s]))"
+        }
+      ]
+    },
+    {
+      "title": "Занято в куче, МиБ",
+      "id": 5,
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "interval": "1s", "range": true, "refId": "A",
+          "legendFormat": "{{variant}}",
+          "expr": "sum by(variant)(jvm_memory_used_bytes{area=\"heap\"})/1048576"
+        }
+      ]
+    },
+    {
+      "title": "Загрузка CPU процесса, %",
+      "id": 6,
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "interval": "1s", "range": true, "refId": "A",
+          "legendFormat": "{{variant}}",
+          "expr": "100*process_cpu_usage"
+        }
+      ]
+    }
+  ]
+}
+

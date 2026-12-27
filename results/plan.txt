@@ -1,0 +1,22 @@
+(Update count: 2, 521 ms)
+(Update count: 2, 299 ms)
+(Update count: 0, 0 ms)
+(Update count: 0, 58 ms)
+PLAN
+SELECT
+    "PUBLIC"."REVIEWS"."ID",
+    "PUBLIC"."REVIEWS"."FINGERPRINT",
+    "PUBLIC"."REVIEWS"."SOURCE_URL",
+    "PUBLIC"."REVIEWS"."AUTHOR",
+    "PUBLIC"."REVIEWS"."REVIEW_TEXT",
+    "PUBLIC"."REVIEWS"."RATING",
+    "PUBLIC"."REVIEWS"."REVIEW_DATE",
+    "PUBLIC"."REVIEWS"."COLLECTED_AT"
+FROM "PUBLIC"."REVIEWS"
+    /* PUBLIC.IDX_REVIEW_DATE */
+    /* scanCount: 20 */
+ORDER BY 7 DESC, 1
+OFFSET 0 ROWS
+FETCH NEXT 20 ROWS ONLY
+/* index sorted */
+(1 row, 11 ms)
