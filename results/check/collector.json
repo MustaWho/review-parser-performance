@@ -1,0 +1,56 @@
+[
+  {
+    "traceId": "7fb234d740ee466294e895cdb0c19b91",
+    "spanId": "f295acdf6f29c738",
+    "stage": "parser.fetch",
+    "time": "2026-12-27 12:16:17.1130956 +0000 UTC",
+    "severity": "Info",
+    "logUs": 62782,
+    "spanUs": 67688
+  },
+  {
+    "traceId": "7fb234d740ee466294e895cdb0c19b91",
+    "spanId": "811282237f3f0e47",
+    "stage": "parser.fetch",
+    "time": "2026-12-27 12:16:17.1180976 +0000 UTC",
+    "severity": "Error",
+    "logUs": 71176,
+    "spanUs": 71320
+  },
+  {
+    "traceId": "7fb234d740ee466294e895cdb0c19b91",
+    "spanId": "1c580b73e62cd735",
+    "stage": "parser.page",
+    "time": "2026-12-27 12:16:17.1182992 +0000 UTC",
+    "severity": "Error",
+    "logUs": 71496,
+    "spanUs": 71976
+  },
+  {
+    "traceId": "7fb234d740ee466294e895cdb0c19b91",
+    "spanId": "da4d6c4cc4120ebf",
+    "stage": "parser.decode",
+    "time": "2026-12-27 12:16:17.1839007 +0000 UTC",
+    "severity": "Info",
+    "logUs": 68941,
+    "spanUs": 69360
+  },
+  {
+    "traceId": "7fb234d740ee466294e895cdb0c19b91",
+    "spanId": "d2c874a83dd9f3ab",
+    "stage": "parser.save",
+    "time": "2026-12-27 12:16:17.2086888 +0000 UTC",
+    "severity": "Info",
+    "logUs": 24423,
+    "spanUs": 24725
+  },
+  {
+    "traceId": "7fb234d740ee466294e895cdb0c19b91",
+    "spanId": "53f5e5569be63216",
+    "stage": "parser.page",
+    "time": "2026-12-27 12:16:17.2092019 +0000 UTC",
+    "severity": "Info",
+    "logUs": 162426,
+    "spanUs": 162595
+  }
+]

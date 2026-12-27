@@ -1,4 +1,4 @@
-package ru.study.reviews.controller;
+package ru.study.catalog;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

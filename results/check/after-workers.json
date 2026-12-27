@@ -1,0 +1,526 @@
+[
+  {
+    "threadName": "review-worker-1",
+    "threadId": 52,
+    "blockedTime": -1,
+    "blockedCount": 20,
+    "waitedTime": -1,
+    "waitedCount": 302,
+    "lockName": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@4eef685",
+    "lockOwnerId": -1,
+    "daemon": true,
+    "inNative": false,
+    "suspended": false,
+    "threadState": "WAITING",
+    "priority": 5,
+    "stackTrace": [
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "park",
+        "fileName": "Unsafe.java",
+        "lineNumber": -2,
+        "className": "jdk.internal.misc.Unsafe",
+        "nativeMethod": true
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "park",
+        "fileName": "LockSupport.java",
+        "lineNumber": 371,
+        "className": "java.util.concurrent.locks.LockSupport",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "block",
+        "fileName": "AbstractQueuedSynchronizer.java",
+        "lineNumber": 519,
+        "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "unmanagedBlock",
+        "fileName": "ForkJoinPool.java",
+        "lineNumber": 4013,
+        "className": "java.util.concurrent.ForkJoinPool",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "managedBlock",
+        "fileName": "ForkJoinPool.java",
+        "lineNumber": 3961,
+        "className": "java.util.concurrent.ForkJoinPool",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "await",
+        "fileName": "AbstractQueuedSynchronizer.java",
+        "lineNumber": 1746,
+        "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "take",
+        "fileName": "ArrayBlockingQueue.java",
+        "lineNumber": 420,
+        "className": "java.util.concurrent.ArrayBlockingQueue",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "getTask",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 1070,
+        "className": "java.util.concurrent.ThreadPoolExecutor",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "runWorker",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 1130,
+        "className": "java.util.concurrent.ThreadPoolExecutor",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "run",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 642,
+        "className": "java.util.concurrent.ThreadPoolExecutor$Worker",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "runWith",
+        "fileName": "Thread.java",
+        "lineNumber": 1596,
+        "className": "java.lang.Thread",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "run",
+        "fileName": "Thread.java",
+        "lineNumber": 1583,
+        "className": "java.lang.Thread",
+        "nativeMethod": false
+      }
+    ],
+    "lockedMonitors": [],
+    "lockedSynchronizers": [],
+    "lockInfo": {
+      "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject",
+      "identityHashCode": 82769541
+    }
+  },
+  {
+    "threadName": "review-worker-2",
+    "threadId": 58,
+    "blockedTime": -1,
+    "blockedCount": 32,
+    "waitedTime": -1,
+    "waitedCount": 314,
+    "lockName": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@4eef685",
+    "lockOwnerId": -1,
+    "daemon": true,
+    "inNative": false,
+    "suspended": false,
+    "threadState": "WAITING",
+    "priority": 5,
+    "stackTrace": [
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "park",
+        "fileName": "Unsafe.java",
+        "lineNumber": -2,
+        "className": "jdk.internal.misc.Unsafe",
+        "nativeMethod": true
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "park",
+        "fileName": "LockSupport.java",
+        "lineNumber": 371,
+        "className": "java.util.concurrent.locks.LockSupport",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "block",
+        "fileName": "AbstractQueuedSynchronizer.java",
+        "lineNumber": 519,
+        "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "unmanagedBlock",
+        "fileName": "ForkJoinPool.java",
+        "lineNumber": 4013,
+        "className": "java.util.concurrent.ForkJoinPool",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "managedBlock",
+        "fileName": "ForkJoinPool.java",
+        "lineNumber": 3961,
+        "className": "java.util.concurrent.ForkJoinPool",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "await",
+        "fileName": "AbstractQueuedSynchronizer.java",
+        "lineNumber": 1746,
+        "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "take",
+        "fileName": "ArrayBlockingQueue.java",
+        "lineNumber": 420,
+        "className": "java.util.concurrent.ArrayBlockingQueue",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "getTask",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 1070,
+        "className": "java.util.concurrent.ThreadPoolExecutor",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "runWorker",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 1130,
+        "className": "java.util.concurrent.ThreadPoolExecutor",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "run",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 642,
+        "className": "java.util.concurrent.ThreadPoolExecutor$Worker",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "runWith",
+        "fileName": "Thread.java",
+        "lineNumber": 1596,
+        "className": "java.lang.Thread",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "run",
+        "fileName": "Thread.java",
+        "lineNumber": 1583,
+        "className": "java.lang.Thread",
+        "nativeMethod": false
+      }
+    ],
+    "lockedMonitors": [],
+    "lockedSynchronizers": [],
+    "lockInfo": {
+      "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject",
+      "identityHashCode": 82769541
+    }
+  },
+  {
+    "threadName": "review-worker-3",
+    "threadId": 59,
+    "blockedTime": -1,
+    "blockedCount": 2,
+    "waitedTime": -1,
+    "waitedCount": 369,
+    "lockName": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@4eef685",
+    "lockOwnerId": -1,
+    "daemon": true,
+    "inNative": false,
+    "suspended": false,
+    "threadState": "WAITING",
+    "priority": 5,
+    "stackTrace": [
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "park",
+        "fileName": "Unsafe.java",
+        "lineNumber": -2,
+        "className": "jdk.internal.misc.Unsafe",
+        "nativeMethod": true
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "park",
+        "fileName": "LockSupport.java",
+        "lineNumber": 371,
+        "className": "java.util.concurrent.locks.LockSupport",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "block",
+        "fileName": "AbstractQueuedSynchronizer.java",
+        "lineNumber": 519,
+        "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "unmanagedBlock",
+        "fileName": "ForkJoinPool.java",
+        "lineNumber": 4013,
+        "className": "java.util.concurrent.ForkJoinPool",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "managedBlock",
+        "fileName": "ForkJoinPool.java",
+        "lineNumber": 3961,
+        "className": "java.util.concurrent.ForkJoinPool",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "await",
+        "fileName": "AbstractQueuedSynchronizer.java",
+        "lineNumber": 1746,
+        "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "take",
+        "fileName": "ArrayBlockingQueue.java",
+        "lineNumber": 420,
+        "className": "java.util.concurrent.ArrayBlockingQueue",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "getTask",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 1070,
+        "className": "java.util.concurrent.ThreadPoolExecutor",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "runWorker",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 1130,
+        "className": "java.util.concurrent.ThreadPoolExecutor",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "run",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 642,
+        "className": "java.util.concurrent.ThreadPoolExecutor$Worker",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "runWith",
+        "fileName": "Thread.java",
+        "lineNumber": 1596,
+        "className": "java.lang.Thread",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "run",
+        "fileName": "Thread.java",
+        "lineNumber": 1583,
+        "className": "java.lang.Thread",
+        "nativeMethod": false
+      }
+    ],
+    "lockedMonitors": [],
+    "lockedSynchronizers": [],
+    "lockInfo": {
+      "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject",
+      "identityHashCode": 82769541
+    }
+  },
+  {
+    "threadName": "review-worker-4",
+    "threadId": 60,
+    "blockedTime": -1,
+    "blockedCount": 0,
+    "waitedTime": -1,
+    "waitedCount": 316,
+    "lockName": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject@4eef685",
+    "lockOwnerId": -1,
+    "daemon": true,
+    "inNative": false,
+    "suspended": false,
+    "threadState": "WAITING",
+    "priority": 5,
+    "stackTrace": [
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "park",
+        "fileName": "Unsafe.java",
+        "lineNumber": -2,
+        "className": "jdk.internal.misc.Unsafe",
+        "nativeMethod": true
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "park",
+        "fileName": "LockSupport.java",
+        "lineNumber": 371,
+        "className": "java.util.concurrent.locks.LockSupport",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "block",
+        "fileName": "AbstractQueuedSynchronizer.java",
+        "lineNumber": 519,
+        "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionNode",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "unmanagedBlock",
+        "fileName": "ForkJoinPool.java",
+        "lineNumber": 4013,
+        "className": "java.util.concurrent.ForkJoinPool",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "managedBlock",
+        "fileName": "ForkJoinPool.java",
+        "lineNumber": 3961,
+        "className": "java.util.concurrent.ForkJoinPool",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "await",
+        "fileName": "AbstractQueuedSynchronizer.java",
+        "lineNumber": 1746,
+        "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "take",
+        "fileName": "ArrayBlockingQueue.java",
+        "lineNumber": 420,
+        "className": "java.util.concurrent.ArrayBlockingQueue",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "getTask",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 1070,
+        "className": "java.util.concurrent.ThreadPoolExecutor",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "runWorker",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 1130,
+        "className": "java.util.concurrent.ThreadPoolExecutor",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "run",
+        "fileName": "ThreadPoolExecutor.java",
+        "lineNumber": 642,
+        "className": "java.util.concurrent.ThreadPoolExecutor$Worker",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "runWith",
+        "fileName": "Thread.java",
+        "lineNumber": 1596,
+        "className": "java.lang.Thread",
+        "nativeMethod": false
+      },
+      {
+        "moduleName": "java.base",
+        "moduleVersion": "21.0.11",
+        "methodName": "run",
+        "fileName": "Thread.java",
+        "lineNumber": 1583,
+        "className": "java.lang.Thread",
+        "nativeMethod": false
+      }
+    ],
+    "lockedMonitors": [],
+    "lockedSynchronizers": [],
+    "lockInfo": {
+      "className": "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject",
+      "identityHashCode": 82769541
+    }
+  }
+]

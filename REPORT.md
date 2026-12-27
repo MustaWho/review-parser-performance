@@ -1,5 +1,7 @@
 # Анализ производительности парсера отзывов
 
+[Повторный опыт и проверка критериев](CHECK.md) дополняют приведённый ниже первый замер.
+
 Вариант 5. Измерения 27 декабря 2026 года. [Инструкция запуска](README.md) и [презентация](results/Performance.pptx).
 
 В локальном тесте первая страница отзывов стала доступна в среднем за **0,821 мс вместо 18,6 мс**. Главный источник лишней работы обнаружился при чтении. Для вывода 20 записей приложение извлекало из H2 всю таблицу вместе с текстами отзывов. После изменения план SQL подтверждает просмотр 20 строк при получении содержимого первой страницы.
@@ -10,7 +12,7 @@
 
 ```text
 -Xms384m -Xmx384m -XX:ActiveProcessorCount=4 -XX:+UseG1GC
--Xlog:gc:file=target/run/after.gc:time
+-Xlog:gc:file=measurements/run/after.gc:time
 ```
 
 Фиксированная куча сохраняет один предел памяти для обоих вариантов. ActiveProcessorCount задаёт видимое JVM число процессоров, физические ядра не резервируются. У приложения четыре рабочих потока, очередь на 32 страницы и история до 200 заданий.
@@ -60,7 +62,7 @@ sum by(variant)(rate(http_server_requests_seconds_count{uri="/answer"}[5s]))
 
 ### Что занимало процессор
 
-Во время нагрузки [скрипт](load.ps1) включает JFR с настройками profile. Для анализа использована команда `jfr print --events jdk.ExecutionSample,jdk.CPULoad --stack-depth 40 target/run/before.jfr`. В [профиле](results/jfr.txt) до изменений ReviewRepository.findAll встречается в 3 548 из 5 499 стеков (64,5%). На вершине 1 130 стеков находится сравнение Comparator, ещё 391 приходится на ValueLob.copyToResult. После изменений findAll исчезает, в 3 417 из 5 261 стека есть ReviewRepository.page. Часто встречаются Cursor.hasNext и TransactionMap.adjustSize. Доли стеков могут пересекаться. Это выборки работы CPU, а не длительности отдельных вызовов.
+Во время нагрузки [скрипт](load.ps1) включает JFR с настройками profile. Для анализа использована команда `jfr print --events jdk.ExecutionSample,jdk.CPULoad --stack-depth 40 measurements/run/before.jfr`. В [профиле](results/jfr.txt) до изменений ReviewRepository.findAll встречается в 3 548 из 5 499 стеков (64,5%). На вершине 1 130 стеков находится сравнение Comparator, ещё 391 приходится на ValueLob.copyToResult. После изменений findAll исчезает, в 3 417 из 5 261 стека есть ReviewRepository.page. Часто встречаются Cursor.hasNext и TransactionMap.adjustSize. Доли стеков могут пересекаться. Это выборки работы CPU, а не длительности отдельных вызовов.
 
 Среднее jvmUser за запись JFR снизилось с [40,1%](results/before-cpu.txt) до [29,7%](results/after-cpu.txt). Этот показатель учитывает пользовательское время процесса. На панели Grafana process_cpu_usage учитывает также системную работу. Окно JFR включает запуск клиента JMeter.
 
@@ -70,11 +72,11 @@ sum by(variant)(rate(http_server_requests_seconds_count{uri="/answer"}[5s]))
 
 В работе CPU измерял JFR, снимок потоков получен из Actuator после нагрузки. В [первом](results/before-workers.json) и [втором](results/after-workers.json) снимках все четыре review-worker находятся в WAITING на ArrayBlockingQueue.take. Работники ждут новых заданий. Отсутствие BLOCKED после теста не исключает конкуренции под нагрузкой.
 
-Для получения кучи выбрать Heap Dump или выполнить `jcmd <PID> GC.heap_dump target/run/manual.hprof`. Открыть HPROF через File → Load, в Classes отсортировать по Size, изучить Instances и путь к GC root. Сравнивать снимки при одинаковых условиях. В опыте файлы создал jcmd после нагрузки, таблицы классов рассчитаны программно движком VisualVM 2.2 без GUI.
+Для получения кучи выбрать Heap Dump или выполнить `jcmd <PID> GC.heap_dump measurements/run/manual.hprof`. Открыть HPROF через File → Load, в Classes отсортировать по Size, изучить Instances и путь к GC root. Сравнивать снимки при одинаковых условиях. В опыте файлы создал jcmd после нагрузки, таблицы классов рассчитаны программно движком VisualVM 2.2 без GUI.
 
 ```powershell
 $lib=(Get-ChildItem C:\tools\visualvm_22 -Recurse -Filter '*jfluid-heap.jar').FullName
-java -cp $lib HeapReport.java target/run/after.hprof
+java -cp $lib HeapReport.java measurements/run/after.hprof
 ```
 
 ### Микробенчмарк JMH
@@ -113,7 +115,7 @@ java -cp $lib HeapReport.java target/run/after.hprof
 - **Индексы.** [Репозиторий](src/main/java/ru/study/reviews/repository/ReviewRepository.java) добавляет пары (review_date DESC, id ASC) и (rating DESC, id ASC). ID даёт стабильный порядок при равных датах. План проверен для даты. Дополнительные индексы увеличивают стоимость вставки.
 - **Повторяющиеся обращения.** Классического N+1 при чтении связанных сущностей в исходнике нет. Для n отзывов было n отдельных JDBC update с вложенным NOT EXISTS. Теперь один batchUpdate отправляет пакет из n команд INSERT IGNORE в режиме совместимости H2 MySQL. Это не гарантирует один SQL-оператор на стороне СУБД. Обе версии используют уникальный fingerprint. Сортировка ключей за O(n log n) задаёт единый порядок обращения к строкам.
 - **Транзакции и потоки.** @Transactional охватывает сохранение страницы. Для чтения COUNT и содержимого применяется readOnly и REPEATABLE_READ. В after нет общего synchronized при записи, короткая синхронизация submit сохраняет ограничение истории. ConcurrentHashMap даёт ожидаемый O(1) поиск по UUID, AtomicInteger обновляет счётчики. Удаление старейшего завершённого задания занимает O(h) при h ≤ 200. Переполнение очереди отражается в статусе задания.
-- **Контроль корректности.** Maven выполнил четыре теста без ошибок. [Интеграционный тест](src/test/java/ru/study/reviews/ApiIntegrationTest.java) проверяет одновременную обработку, отсутствие дублей, метрики, страницы и ветки FAILED и PARTIAL.
+- **Контроль корректности.** При первой проверке прошли четыре теста, после расширения набора прошли [все шесть](results/tests.txt). [Интеграционный тест](src/test/java/ru/study/reviews/ApiIntegrationTest.java) проверяет одновременную обработку, отсутствие дублей, метрики, страницы и ветки FAILED и PARTIAL.
 
 Режим before воспроизводит исходные алгоритмы внутри общей инструментированной сборки. Транзакции и мониторинг есть в обоих режимах. Сравнение оценивает совокупный эффект изменений. Для разделения вклада индексов, записи и пагинации нужны дополнительные независимые запуски.
 
@@ -121,7 +123,7 @@ java -cp $lib HeapReport.java target/run/after.hprof
 
 Spring Boot связывает Micrometer Tracing с OpenTelemetry и отправляет OTLP по HTTP на порт 4318. В обычном режиме вероятность записи 1, в нагрузочном 0,01. [ParseService](src/main/java/ru/study/reviews/service/ParseService.java) переносит текущий span в ExecutorService. RestTemplateBuilder сохраняет HTTP-инструментацию. [Лог по этапам](results/stages.txt) содержит trace ID, span ID и длительность в микросекундах.
 
-В [отдельном опыте](trace.ps1) работают две JVM. Контекст каталога владеет HTML и отвечает за доступность карточек. [Сервис catalog](src/test/java/ru/study/catalog/Catalog.java) не подключается к БД. Контекст review-parser управляет заданиями, разбирает страницы и владеет отзывами. Контракт между сервисами ограничен HTTP и JSON-LD. В тесте JMeter для повторяемости каталог размещён внутри процесса парсера.
+В [отдельном опыте](trace.ps1) работают две JVM. Контекст каталога владеет HTML и отвечает за доступность карточек. [Сервис catalog](src/main/java/ru/study/catalog/Catalog.java) не подключается к БД. Контекст review-parser управляет заданиями, разбирает страницы и владеет отзывами. Контракт между сервисами ограничен HTTP и JSON-LD. В тесте JMeter для повторяемости каталог размещён внутри процесса парсера.
 
 ![Две параллельные ветки в Jaeger](results/jaeger.png)
 

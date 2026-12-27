@@ -20,3 +20,7 @@ services:
 
   renderer:
     image: grafana/grafana-image-renderer:3.12.6
+  collector:
+    image: otel/opentelemetry-collector:0.120.0
+    ports: ["127.0.0.1:14318:4318"]
+    volumes: ["./monitor/otel.yaml:/etc/otelcol/config.yaml:ro"]

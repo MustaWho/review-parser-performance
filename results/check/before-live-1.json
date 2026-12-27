@@ -1,0 +1,248 @@
+[
+  {
+    "name": "http-nio-127.0.0.1-8091-exec-1",
+    "state": "RUNNABLE",
+    "owner": -1,
+    "stack": []
+  },
+  {
+    "name": "http-nio-127.0.0.1-8091-exec-2",
+    "state": "RUNNABLE",
+    "owner": -1,
+    "stack": [
+      "ru.study.reviews.repository.ReviewRepository.lambda$static$2",
+      "ru.study.reviews.repository.ReviewRepository$$Lambda/0x000002179d590460.mapRow",
+      "ru.study.reviews.repository.ReviewRepository.findAll",
+      "ru.study.reviews.repository.ReviewRepository$$SpringCGLIB$$0.findAll",
+      "ru.study.reviews.service.AnswerService.find",
+      "ru.study.reviews.service.AnswerService$$SpringCGLIB$$0.find",
+      "ru.study.reviews.controller.ReviewController.answer"
+    ]
+  },
+  {
+    "name": "http-nio-127.0.0.1-8091-exec-3",
+    "state": "TIMED_WAITING",
+    "owner": -1,
+    "stack": [
+      "java.util.concurrent.locks.LockSupport.parkNanos",
+      "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos",
+      "java.util.concurrent.LinkedBlockingQueue.poll"
+    ]
+  },
+  {
+    "name": "http-nio-127.0.0.1-8091-exec-4",
+    "state": "RUNNABLE",
+    "owner": -1,
+    "stack": [
+      "ru.study.reviews.repository.ReviewRepository.lambda$static$2",
+      "ru.study.reviews.repository.ReviewRepository$$Lambda/0x000002179d590460.mapRow",
+      "ru.study.reviews.repository.ReviewRepository.findAll",
+      "ru.study.reviews.repository.ReviewRepository$$SpringCGLIB$$0.findAll",
+      "ru.study.reviews.service.AnswerService.find",
+      "ru.study.reviews.service.AnswerService$$SpringCGLIB$$0.find",
+      "ru.study.reviews.controller.ReviewController.answer"
+    ]
+  },
+  {
+    "name": "http-nio-127.0.0.1-8091-exec-5",
+    "state": "RUNNABLE",
+    "owner": -1,
+    "stack": [
+      "org.h2.jdbc.JdbcResultSet.getString",
+      "ru.study.reviews.repository.ReviewRepository.lambda$static$2",
+      "ru.study.reviews.repository.ReviewRepository$$Lambda/0x000002179d590460.mapRow",
+      "ru.study.reviews.repository.ReviewRepository.findAll",
+      "ru.study.reviews.repository.ReviewRepository$$SpringCGLIB$$0.findAll",
+      "ru.study.reviews.service.AnswerService.find",
+      "ru.study.reviews.service.AnswerService$$SpringCGLIB$$0.find",
+      "ru.study.reviews.controller.ReviewController.answer"
+    ]
+  },
+  {
+    "name": "http-nio-127.0.0.1-8091-exec-6",
+    "state": "RUNNABLE",
+    "owner": -1,
+    "stack": []
+  },
+  {
+    "name": "http-nio-127.0.0.1-8091-exec-7",
+    "state": "TIMED_WAITING",
+    "owner": -1,
+    "stack": [
+      "java.util.concurrent.locks.LockSupport.parkNanos",
+      "java.util.concurrent.locks.AbstractQueuedSynchronizer$ConditionObject.awaitNanos",
+      "java.util.concurrent.LinkedBlockingQueue.poll"
+    ]
+  },
+  {
+    "name": "http-nio-127.0.0.1-8091-exec-8",
+    "state": "RUNNABLE",
+    "owner": -1,
+    "stack": [
+      "java.util.concurrent.CountedCompleter.tryComplete",
+      "java.util.concurrent.CountedCompleter.exec",
+      "java.util.concurrent.ForkJoinTask.doExec",
+      "java.util.concurrent.ForkJoinTask.invoke",
+      "java.util.stream.SortedOps$OfRef.opEvaluateParallel",
+      "java.util.stream.AbstractPipeline.evaluateToArrayNode",
+      "java.util.stream.ReferencePipeline.toArray",
+      "java.util.stream.ReferencePipeline.toArray",
+      "java.util.stream.ReferencePipeline.toList",
+      "ru.study.reviews.service.AnswerService.find",
+      "ru.study.reviews.service.AnswerService$$SpringCGLIB$$0.find",
+      "ru.study.reviews.controller.ReviewController.answer"
+    ]
+  },
+  {
+    "name": "http-nio-127.0.0.1-8091-exec-9",
+    "state": "RUNNABLE",
+    "owner": -1,
+    "stack": [
+      "ru.study.reviews.repository.ReviewRepository.lambda$static$2",
+      "ru.study.reviews.repository.ReviewRepository$$Lambda/0x000002179d590460.mapRow",
+      "ru.study.reviews.repository.ReviewRepository.findAll",
+      "ru.study.reviews.repository.ReviewRepository$$SpringCGLIB$$0.findAll",
+      "ru.study.reviews.service.AnswerService.find",
+      "ru.study.reviews.service.AnswerService$$SpringCGLIB$$0.find",
+      "ru.study.reviews.controller.ReviewController.answer"
+    ]
+  },
+  {
+    "name": "http-nio-127.0.0.1-8091-exec-10",
+    "state": "RUNNABLE",
+    "owner": -1,
+    "stack": [
+      "org.h2.value.ValueClob.getString",
+      "org.h2.jdbc.JdbcResultSet.getString",
+      "ru.study.reviews.repository.ReviewRepository.lambda$static$2",
+      "ru.study.reviews.repository.ReviewRepository$$Lambda/0x000002179d590460.mapRow",
+      "ru.study.reviews.repository.ReviewRepository.findAll",
+      "ru.study.reviews.repository.ReviewRepository$$SpringCGLIB$$0.findAll",
+      "ru.study.reviews.service.AnswerService.find",
+      "ru.study.reviews.service.AnswerService$$SpringCGLIB$$0.find",
+      "ru.study.reviews.controller.ReviewController.answer"
+    ]
+  },
+  {
+    "name": "ForkJoinPool.commonPool-worker-1",
+    "state": "WAITING",
+    "owner": -1,
+    "stack": [
+      "java.util.concurrent.ForkJoinPool.awaitWork",
+      "java.util.concurrent.ForkJoinPool.runWorker",
+      "java.util.concurrent.ForkJoinWorkerThread.run"
+    ]
+  },
+  {
+    "name": "ForkJoinPool.commonPool-worker-2",
+    "state": "RUNNABLE",
+    "owner": -1,
+    "stack": [
+      "java.util.concurrent.CountedCompleter.tryComplete",
+      "java.util.concurrent.CountedCompleter.exec",
+      "java.util.concurrent.ForkJoinTask.doExec",
+      "java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec",
+      "java.util.concurrent.ForkJoinPool.scan",
+      "java.util.concurrent.ForkJoinPool.runWorker",
+      "java.util.concurrent.ForkJoinWorkerThread.run"
+    ]
+  },
+  {
+    "name": "ForkJoinPool.commonPool-worker-3",
+    "state": "WAITING",
+    "owner": -1,
+    "stack": [
+      "java.util.concurrent.ForkJoinPool.awaitWork",
+      "java.util.concurrent.ForkJoinPool.runWorker",
+      "java.util.concurrent.ForkJoinWorkerThread.run"
+    ]
+  },
+  {
+    "name": "review-worker-1",
+    "state": "RUNNABLE",
+    "owner": -1,
+    "stack": [
+      "ru.study.reviews.service.Stages.measure",
+      "ru.study.reviews.service.ParseService.process",
+      "ru.study.reviews.service.ParseService.lambda$submit$2",
+      "ru.study.reviews.service.ParseService$$Lambda/0x000002179d72d8a0.run",
+      "java.util.concurrent.ThreadPoolExecutor.runWorker",
+      "java.util.concurrent.ThreadPoolExecutor$Worker.run"
+    ]
+  },
+  {
+    "name": "review-worker-2",
+    "state": "WAITING",
+    "owner": 55,
+    "stack": [
+      "java.util.concurrent.locks.LockSupport.park",
+      "java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire",
+      "java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire",
+      "java.util.concurrent.locks.ReentrantLock$Sync.lock",
+      "java.util.concurrent.locks.ReentrantLock.lock",
+      "ru.study.reviews.service.Stages.measure",
+      "ru.study.reviews.service.ParseService.lambda$process$6",
+      "ru.study.reviews.service.ParseService$$Lambda/0x000002179d72dd88.get",
+      "ru.study.reviews.service.Stages.measure",
+      "ru.study.reviews.service.ParseService.process",
+      "ru.study.reviews.service.ParseService.lambda$submit$2",
+      "ru.study.reviews.service.ParseService$$Lambda/0x000002179d72d8a0.run",
+      "java.util.concurrent.ThreadPoolExecutor.runWorker",
+      "java.util.concurrent.ThreadPoolExecutor$Worker.run"
+    ]
+  },
+  {
+    "name": "review-worker-3",
+    "state": "WAITING",
+    "owner": 55,
+    "stack": [
+      "java.util.concurrent.locks.LockSupport.park",
+      "java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire",
+      "java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire",
+      "java.util.concurrent.locks.ReentrantLock$Sync.lock",
+      "java.util.concurrent.locks.ReentrantLock.lock",
+      "ru.study.reviews.service.Stages.measure",
+      "ru.study.reviews.service.ParseService.process",
+      "ru.study.reviews.service.ParseService.lambda$submit$2",
+      "ru.study.reviews.service.ParseService$$Lambda/0x000002179d72d8a0.run",
+      "java.util.concurrent.ThreadPoolExecutor.runWorker",
+      "java.util.concurrent.ThreadPoolExecutor$Worker.run"
+    ]
+  },
+  {
+    "name": "review-worker-4",
+    "state": "WAITING",
+    "owner": 55,
+    "stack": [
+      "java.util.concurrent.locks.LockSupport.park",
+      "java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire",
+      "java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire",
+      "java.util.concurrent.locks.ReentrantLock$Sync.lock",
+      "java.util.concurrent.locks.ReentrantLock.lock",
+      "ru.study.reviews.service.Stages.measure",
+      "ru.study.reviews.service.ParseService.lambda$process$6",
+      "ru.study.reviews.service.ParseService$$Lambda/0x000002179d72dd88.get",
+      "ru.study.reviews.service.Stages.measure",
+      "ru.study.reviews.service.ParseService.process",
+      "ru.study.reviews.service.ParseService.lambda$submit$2",
+      "ru.study.reviews.service.ParseService$$Lambda/0x000002179d72d8a0.run",
+      "java.util.concurrent.ThreadPoolExecutor.runWorker",
+      "java.util.concurrent.ThreadPoolExecutor$Worker.run"
+    ]
+  },
+  {
+    "name": "http-nio-127.0.0.1-8091-exec-11",
+    "state": "RUNNABLE",
+    "owner": -1,
+    "stack": [
+      "org.h2.jdbc.JdbcResultSet.getLong",
+      "ru.study.reviews.repository.ReviewRepository.lambda$static$2",
+      "ru.study.reviews.repository.ReviewRepository$$Lambda/0x000002179d590460.mapRow",
+      "ru.study.reviews.repository.ReviewRepository.findAll",
+      "ru.study.reviews.repository.ReviewRepository$$SpringCGLIB$$0.findAll",
+      "ru.study.reviews.service.AnswerService.find",
+      "ru.study.reviews.service.AnswerService$$SpringCGLIB$$0.find",
+      "ru.study.reviews.controller.ReviewController.answer"
+    ]
+  }
+]

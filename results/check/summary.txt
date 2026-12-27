@@ -1,0 +1,26 @@
+before 1798373461872 1798373486814 24.942
+['before', 'answer', 17171, 0, 688.44, 11.358, 10, 20, 23, 75, 11.276]
+['before', 'parse', 451, 0, 18.08, 3.033, 2, 10, 16, 37, 2.949]
+Counter({'Young': 581}) 4185.469 25.476
+Counter({'TIMED_WAITING': 34, 'RUNNABLE': 10, 'WAITING': 8})
+Actuator /answer 17171.0 mean ms 11.0295
+dump 1 {'RUNNABLE': 11, 'TIMED_WAITING': 2, 'WAITING': 5} {'ReviewRepository.findAll': 6, 'ReviewRepository.page': 0, 'ArrayBlockingQueue.take': 0, 'ThreadPoolExecutor.getTask': 0}
+dump 2 {'TIMED_WAITING': 2, 'RUNNABLE': 11, 'WAITING': 6} {'ReviewRepository.findAll': 3, 'ReviewRepository.page': 0, 'ArrayBlockingQueue.take': 4, 'ThreadPoolExecutor.getTask': 4}
+dump 3 {'RUNNABLE': 9, 'TIMED_WAITING': 4, 'WAITING': 6} {'ReviewRepository.findAll': 7, 'ReviewRepository.page': 0, 'ArrayBlockingQueue.take': 4, 'ThreadPoolExecutor.getTask': 4}
+fetch 417 3.399 22.719
+decode 417 0.759 15.185
+save 417 0.641 9.487
+page 417 39.187 1322.29
+after 1798373503312 1798373528246 24.934
+['after', 'answer', 315650, 0, 12659.42, 0.597, 1, 1, 2, 36, 0.542]
+['after', 'parse', 458, 0, 18.37, 1.24, 1, 2, 5, 22, 1.175]
+Counter({'Young': 84}) 139.293 9.399
+Counter({'TIMED_WAITING': 32, 'RUNNABLE': 10, 'WAITING': 7})
+Actuator /answer 315650.0 mean ms 0.4283
+dump 1 {'TIMED_WAITING': 4, 'RUNNABLE': 9, 'WAITING': 4} {'ReviewRepository.findAll': 0, 'ReviewRepository.page': 3, 'ArrayBlockingQueue.take': 3, 'ThreadPoolExecutor.getTask': 3}
+dump 2 {'RUNNABLE': 9, 'TIMED_WAITING': 3, 'WAITING': 5} {'ReviewRepository.findAll': 0, 'ReviewRepository.page': 2, 'ArrayBlockingQueue.take': 4, 'ThreadPoolExecutor.getTask': 4}
+dump 3 {'RUNNABLE': 9, 'TIMED_WAITING': 3, 'WAITING': 5} {'ReviewRepository.findAll': 0, 'ReviewRepository.page': 4, 'ArrayBlockingQueue.take': 4, 'ThreadPoolExecutor.getTask': 4}
+fetch 458 2.158 21.497
+decode 458 0.623 30.195
+save 458 0.757 2.876
+page 458 5.124 87.665

@@ -1,0 +1,122 @@
+{
+  "title": "Парсер под нагрузкой",
+  "uid": "parser-details",
+  "schemaVersion": 40,
+  "refresh": "5s",
+  "time": {
+    "from": "now-5m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "title": "Обработано страниц в секунду",
+      "id": 1,
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "interval": "1s",
+          "range": true,
+          "refId": "A",
+          "legendFormat": "{{variant}} / {{result}}",
+          "expr": "sum by(variant,result)(rate(parser_pages_total[5s]))"
+        }
+      ]
+    },
+    {
+      "title": "Новых отзывов в БД, накопительно",
+      "id": 2,
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "interval": "1s",
+          "range": true,
+          "refId": "A",
+          "legendFormat": "{{variant}}",
+          "expr": "parser_saved_total"
+        }
+      ]
+    },
+    {
+      "title": "Время обработки страницы, p95 в мс",
+      "id": 3,
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "interval": "1s",
+          "range": true,
+          "refId": "A",
+          "legendFormat": "{{variant}}",
+          "expr": "1000*histogram_quantile(0.95,sum by(variant,le)(rate(parser_page_seconds_bucket[5s])))"
+        }
+      ]
+    },
+    {
+      "title": "Среднее время этапа, мс",
+      "id": 4,
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prom"
+      },
+      "targets": [
+        {
+          "interval": "1s",
+          "range": true,
+          "refId": "A",
+          "legendFormat": "{{variant}} / fetch",
+          "expr": "1000*rate(parser_fetch_seconds_sum[5s])/rate(parser_fetch_seconds_count[5s])"
+        },
+        {
+          "interval": "1s",
+          "range": true,
+          "refId": "B",
+          "legendFormat": "{{variant}} / decode",
+          "expr": "1000*rate(parser_decode_seconds_sum[5s])/rate(parser_decode_seconds_count[5s])"
+        },
+        {
+          "interval": "1s",
+          "range": true,
+          "refId": "C",
+          "legendFormat": "{{variant}} / save",
+          "expr": "1000*rate(parser_save_seconds_sum[5s])/rate(parser_save_seconds_count[5s])"
+        }
+      ]
+    }
+  ]
+}

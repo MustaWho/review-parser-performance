@@ -1,0 +1,36 @@
+jdk.ThreadPark {
+  startTime = 15:11:07.883 (2026-12-27)
+  duration = 530 ms
+  parkedClass = java.util.concurrent.locks.ReentrantLock$NonfairSync (classLoader = bootstrap)
+  timeout = N/A
+  until = N/A
+  address = 0xE8BB6060
+  eventThread = "review-worker-4" (javaThreadId = 62)
+  stackTrace = [
+    jdk.internal.misc.Unsafe.park(boolean, long)
+    java.util.concurrent.locks.LockSupport.park(Object) line: 221
+    java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer$Node, int, boolean, boolean, boolean, long) line: 788
+    java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(int) line: 1024
+    java.util.concurrent.locks.ReentrantLock$Sync.lock() line: 153
+    java.util.concurrent.locks.ReentrantLock.lock() line: 322
+    ch.qos.logback.core.OutputStreamAppender.writeBytes(byte[]) line: 211
+    ch.qos.logback.core.OutputStreamAppender.writeOut(Object) line: 204
+    ch.qos.logback.core.OutputStreamAppender.subAppend(Object) line: 257
+    ch.qos.logback.core.OutputStreamAppender.append(Object) line: 111
+    ch.qos.logback.core.UnsynchronizedAppenderBase.doAppend(Object) line: 85
+    ch.qos.logback.core.spi.AppenderAttachableImpl.appendLoopOnAppenders(Object) line: 51
+    ch.qos.logback.classic.Logger.appendLoopOnAppenders(ILoggingEvent) line: 272
+    ch.qos.logback.classic.Logger.callAppenders(ILoggingEvent) line: 259
+    ch.qos.logback.classic.Logger.buildLoggingEventAndAppend(String, Marker, Level, String, Object[], Throwable) line: 426
+    ch.qos.logback.classic.Logger.filterAndLog_2(String, Marker, Level, String, Object, Object, Throwable) line: 419
+    ch.qos.logback.classic.Logger.info(String, Object, Object) line: 592
+    ru.study.reviews.service.Stages.measure(String, Supplier) line: 35
+    ru.study.reviews.service.ParseService.lambda$process$6(String, ParseService$Job) line: 62
+    ru.study.reviews.service.Stages.measure(String, Supplier) line: 17
+    ru.study.reviews.service.ParseService.process(ParseService$Job, String) line: 59
+    ru.study.reviews.service.ParseService.lambda$submit$2(Span, ParseService$Job, String) line: 44
+    java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor$Worker) line: 1144
+    java.util.concurrent.ThreadPoolExecutor$Worker.run() line: 642
+    java.lang.Thread.run() line: 1583
+  ]
+}

@@ -1,0 +1,167 @@
+[
+  {
+    "traceID": "7fb234d740ee466294e895cdb0c19b91",
+    "spanID": "e2ca6ba91bdaacf5",
+    "operationName": "http post /parse",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "7fb234d740ee466294e895cdb0c19b91",
+        "spanID": "0123456789abcdef"
+      }
+    ],
+    "startTime": 1798373776982733,
+    "duration": 71828,
+    "service": "review-parser"
+  },
+  {
+    "traceID": "7fb234d740ee466294e895cdb0c19b91",
+    "spanID": "1c580b73e62cd735",
+    "operationName": "parser.page",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "7fb234d740ee466294e895cdb0c19b91",
+        "spanID": "e2ca6ba91bdaacf5"
+      }
+    ],
+    "startTime": 1798373777046559,
+    "duration": 71976,
+    "service": "review-parser"
+  },
+  {
+    "traceID": "7fb234d740ee466294e895cdb0c19b91",
+    "spanID": "53f5e5569be63216",
+    "operationName": "parser.page",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "7fb234d740ee466294e895cdb0c19b91",
+        "spanID": "e2ca6ba91bdaacf5"
+      }
+    ],
+    "startTime": 1798373777046559,
+    "duration": 162595,
+    "service": "review-parser"
+  },
+  {
+    "traceID": "7fb234d740ee466294e895cdb0c19b91",
+    "spanID": "811282237f3f0e47",
+    "operationName": "parser.fetch",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "7fb234d740ee466294e895cdb0c19b91",
+        "spanID": "1c580b73e62cd735"
+      }
+    ],
+    "startTime": 1798373777046715,
+    "duration": 71320,
+    "service": "review-parser"
+  },
+  {
+    "traceID": "7fb234d740ee466294e895cdb0c19b91",
+    "spanID": "f295acdf6f29c738",
+    "operationName": "parser.fetch",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "7fb234d740ee466294e895cdb0c19b91",
+        "spanID": "53f5e5569be63216"
+      }
+    ],
+    "startTime": 1798373777046745,
+    "duration": 67688,
+    "service": "review-parser"
+  },
+  {
+    "traceID": "7fb234d740ee466294e895cdb0c19b91",
+    "spanID": "cf145d0fcc872c36",
+    "operationName": "http get",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "7fb234d740ee466294e895cdb0c19b91",
+        "spanID": "811282237f3f0e47"
+      }
+    ],
+    "startTime": 1798373777050941,
+    "duration": 66874,
+    "service": "review-parser"
+  },
+  {
+    "traceID": "7fb234d740ee466294e895cdb0c19b91",
+    "spanID": "0bcf8c6c0cd2424d",
+    "operationName": "http get",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "7fb234d740ee466294e895cdb0c19b91",
+        "spanID": "f295acdf6f29c738"
+      }
+    ],
+    "startTime": 1798373777050941,
+    "duration": 58579,
+    "service": "review-parser"
+  },
+  {
+    "traceID": "7fb234d740ee466294e895cdb0c19b91",
+    "spanID": "a9382d2581d5f744",
+    "operationName": "http get /demo/product/{id}",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "7fb234d740ee466294e895cdb0c19b91",
+        "spanID": "cf145d0fcc872c36"
+      }
+    ],
+    "startTime": 1798373777086612,
+    "duration": 8999,
+    "service": "catalog"
+  },
+  {
+    "traceID": "7fb234d740ee466294e895cdb0c19b91",
+    "spanID": "a66994dce1a0502c",
+    "operationName": "http get /demo/product/{id}",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "7fb234d740ee466294e895cdb0c19b91",
+        "spanID": "0bcf8c6c0cd2424d"
+      }
+    ],
+    "startTime": 1798373777086612,
+    "duration": 7269,
+    "service": "catalog"
+  },
+  {
+    "traceID": "7fb234d740ee466294e895cdb0c19b91",
+    "spanID": "da4d6c4cc4120ebf",
+    "operationName": "parser.decode",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "7fb234d740ee466294e895cdb0c19b91",
+        "spanID": "53f5e5569be63216"
+      }
+    ],
+    "startTime": 1798373777114629,
+    "duration": 69360,
+    "service": "review-parser"
+  },
+  {
+    "traceID": "7fb234d740ee466294e895cdb0c19b91",
+    "spanID": "d2c874a83dd9f3ab",
+    "operationName": "parser.save",
+    "references": [
+      {
+        "refType": "CHILD_OF",
+        "traceID": "7fb234d740ee466294e895cdb0c19b91",
+        "spanID": "53f5e5569be63216"
+      }
+    ],
+    "startTime": 1798373777184158,
+    "duration": 24725,
+    "service": "review-parser"
+  }
+]

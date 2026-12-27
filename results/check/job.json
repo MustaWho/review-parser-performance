@@ -1,0 +1,12 @@
+{
+  "id": "fa9f3c32-f7de-4d91-9a3d-ead953e318d0",
+  "status": "PARTIAL",
+  "totalPages": 2,
+  "completedPages": 2,
+  "foundReviews": 3,
+  "savedReviews": 3,
+  "errors": {
+    "http://127.0.0.1:8092/demo/product/99": "404 Not Found on GET request for \"http://127.0.0.1:8092/demo/product/99\": \"{<EOL><EOL>  \"timestamp\" : \"2026-12-27T12:16:17.103+00:00\",<EOL><EOL>  \"status\" : 404,<EOL><EOL>  \"error\" : \"Not Found\",<EOL><EOL>  \"message\" : \"404 NOT_FOUND\",<EOL><EOL>  \"path\" : \"/demo/product/99\"<EOL><EOL>}\""
+  },
+  "createdAt": "2026-12-27T12:16:17.045564300Z"
+}
